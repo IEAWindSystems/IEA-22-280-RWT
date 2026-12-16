@@ -472,23 +472,21 @@ begin hydro;
     gravity 9.81; m/s^2
     mwl 0.0;
     mudlevel 34.0;
-;    wave_direction [wave_dir];
-;    [jonswap] water_kinematics_dll ./wkin_dll.dll ./htc_hydro/ireg_airy_jonswap_s[w_seed].inp;
-;    [pm] water_kinematics_dll ./wkin_dll.dll ./htc_hydro/ireg_airy_pm_s[w_seed].inp;
   end water_properties;
   begin hydro_element; 
     mbdy_name monopile;
     hydrosections uniform 50; distribution of hydro calculation points from sec 1 to nsec
     nsec 2;
     sec 0.0 1.0 1.0 78.5398 78.5398 10.0;  nr z Cm Cd V Vr width                 (z=afstand fra node 1 til sec)
-    sec 34.0 1.0 1.0 78.5398 78.5398 10.0;
+    sec 49.0 1.0 1.0 78.5398 78.5398 10.0;
   end hydro_element;
 end hydro;
 ;
 begin dll;
   begin type2_dll;   dtu basic controller
     name dtu_we_controller;
-    filename ./control/dtu_we_controller.dll;
+    filename ./control/dtu_we_controller.dll;   ; win32/win64
+;    filename ./control/dtu_we_controller.so;   ; linux
     dll_subroutine_init init_regulation_advanced;
     dll_subroutine_update update_regulation;
     arraysizes_init 100 1;
@@ -615,7 +613,8 @@ begin dll;
   end type2_dll;
   begin type2_dll;   generator servo
     name generator_servo;
-    filename ./control/generator_servo.dll;
+    filename ./control/generator_servo.dll;   ; win32/win64
+;    filename ./control/generator_servo.so;   ; linux
     dll_subroutine_init init_generator_servo;
     dll_subroutine_update update_generator_servo;
     arraysizes_init 100 1;
@@ -641,7 +640,8 @@ begin dll;
   end type2_dll;
   begin type2_dll;   mechanical brake
     name mech_brake;
-    filename ./control/mech_brake.dll;
+    filename ./control/mech_brake.dll;   ; win32/win64
+;    filename ./control/mech_brake.so;   ; linux
     dll_subroutine_init init_mech_brake;
     dll_subroutine_update update_mech_brake;
     arraysizes_init 100 1;
@@ -663,7 +663,8 @@ begin dll;
   end type2_dll;
   begin type2_dll;   pitch servo
     name servo_with_limits;
-    filename ./control/servo_with_limits.dll;
+    filename ./control/servo_with_limits.dll;   ; win32/win64
+;    filename ./control/servo_with_limits.so;   ; linux
     dll_subroutine_init init_servo_with_limits;
     dll_subroutine_update update_servo_with_limits;
     arraysizes_init 100 1;
@@ -695,7 +696,8 @@ begin dll;
   end type2_dll;
   begin type2_dll;   tower-blade-tip distance
     name towerclearance_mblade;
-    filename ./control/towerclearance_mblade.dll;
+    filename ./control/towerclearance_mblade.dll;   ; win32/win64
+;    filename ./control/towerclearance_mblade.so;   ; linux
     dll_subroutine_init initialize;
     dll_subroutine_update update;
     arraysizes_init 3 1;
@@ -717,7 +719,7 @@ end dll;
 ;
 begin output; 
   filename ./res/iea_22mw_rwt_steps;
-  data_format hawc_binary;
+  data_format gtsdf;
   buffer 120000;
   time 100.0 1200.0;
   general time;

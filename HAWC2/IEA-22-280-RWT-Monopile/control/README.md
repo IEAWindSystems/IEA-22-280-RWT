@@ -1,3 +1,2 @@
 Controller and utility DLLs are available for win32/win64/linux here:
-https://gitlab.windenergy.dtu.dk/OpenLAC/BasicDTUController
-https://gitlab.windenergy.dtu.dk/OpenLAC/servosandutilities
+https://gitlab.windenergy.dtu.dk/HAWC2Public/dtuwec/control-binary

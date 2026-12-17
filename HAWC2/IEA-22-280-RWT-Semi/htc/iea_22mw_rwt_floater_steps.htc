@@ -411,7 +411,8 @@ begin new_htc_structure;
   begin ext_sys ;
     module  ESYSWamit ;
     name    floater ;
-    dll     'ESYSWamit_64.dll';
+    dll     'ESYSWamit.dll';   ; win32/win64
+;    dll     'ESYSWamit.so';   ; linux
     ndata 18 ;
     data    WAMIT_FILE 'hydro/semi';
     data    time_step 0.01 ;
@@ -434,7 +435,8 @@ begin new_htc_structure;
 begin ext_sys ;
   module elasticBar ;
   name   line1 ;
-  dll 'ESYSMooring_64.dll' ; 
+  dll 'ESYSMooring.dll' ;   ; win32/win64
+;  dll 'ESYSMooring.so' ;   ; linux
   ndata 10  ;
   data nelem 100 ; 
   data mass 1007.4375 875.3624 ; 
@@ -455,7 +457,8 @@ end ext_sys ;
 begin ext_sys ;
   module elasticBar ;
   name   line2 ;
-  dll 'ESYSMooring_64.dll' ; 
+  dll 'ESYSMooring.dll' ;   ; win32/win64
+;  dll 'ESYSMooring.so' ;   ; linux
   ndata 10  ;
   data nelem 100 ; 
   data mass 1007.4375 875.3624 ; 
@@ -476,7 +479,8 @@ end ext_sys ;
 begin ext_sys ;
   module elasticBar ;
   name   line3 ;
-  dll 'ESYSMooring_64.dll' ; 
+  dll 'ESYSMooring.dll' ;   ; win32/win64
+;  dll 'ESYSMooring.so' ;   ; linux
   ndata 10  ;
   data nelem 100 ; 
   data mass 1007.4375 875.3624 ;
@@ -599,7 +603,8 @@ end ext_sys ;
   begin constraint;  
     begin dll;
       ID        0.0 0.0 15.0             ;
-      dll       'ESYSWamit_64.dll'  ;
+      dll       'ESYSWamit.dll'  ;   ; win32/win64
+;      dll       'ESYSWamit.so'  ;   ; linux
       init      cstr_h2_esyswamit_init   ;
       update    cstr_h2_esyswamit_update ;
       neq       6                        ;
@@ -689,7 +694,8 @@ end ext_sys ;
       bearing_vector 2 0.0 0.0 -1.0;
     end bearing2;
 begin dll ;    
-  dll 'ESYSMooring_64.dll' ; 
+  dll 'ESYSMooring.dll' ;   ; win32/win64
+;  dll 'ESYSMooring.so' ;   ; linux
   init    cstrbarfixedtoglobal_init   ;
   update  cstrbarfixedtoglobal_update ;
   neq     3 ;
@@ -698,7 +704,8 @@ begin dll ;
   esys_node  line1 1 ;
 end dll ;
 begin dll ;    
-  dll 'ESYSMooring_64.dll' ; 
+  dll 'ESYSMooring.dll' ;   ; win32/win64
+;  dll 'ESYSMooring.so' ;   ; linux
   ID   0.0 -65.0000 18.1440 1.0 ; ; set to 100.0 s for initialization
   init    cstrbarsfixedtobodyrelative_init ;
   update  cstrbarsfixedtobodyrelative_update ;
@@ -709,7 +716,8 @@ begin dll ;
   esys_node  line1 101 ; 
 end dll ;
 begin dll ;    
-  dll 'ESYSMooring_64.dll' ; 
+  dll 'ESYSMooring.dll' ;   ; win32/win64
+;  dll 'ESYSMooring.so' ;   ; linux
   init    cstrbarfixedtoglobal_init   ;
   update  cstrbarfixedtoglobal_update ;
   neq     3 ;
@@ -718,7 +726,8 @@ begin dll ;
   esys_node  line2 1 ;
 end dll ;
 begin dll ;    
-  dll 'ESYSMooring_64.dll' ; 
+  dll 'ESYSMooring.dll' ;   ; win32/win64
+;  dll 'ESYSMooring.so' ;   ; linux
   ID   56.2917 32.5000 18.1440 1.0 ; ; set to 100.0 s for initialization
   init    cstrbarsfixedtobodyrelative_init ;
   update  cstrbarsfixedtobodyrelative_update ;
@@ -730,7 +739,8 @@ begin dll ;
 end dll ;
 ;
 begin dll ;    
-  dll 'ESYSMooring_64.dll' ; 
+  dll 'ESYSMooring.dll' ;   ; win32/win64
+;  dll 'ESYSMooring.so' ;   ; linux
   init    cstrbarfixedtoglobal_init   ;
   update  cstrbarfixedtoglobal_update ;
   neq     3 ;
@@ -739,7 +749,8 @@ begin dll ;
   esys_node  line3 1 ;
 end dll ;
 begin dll ;    
-  dll 'ESYSMooring_64.dll' ; 
+  dll 'ESYSMooring.dll' ;   ; win32/win64
+;  dll 'ESYSMooring.so' ;   ; linux
   ID   -56.2917 32.5000 18.1440 1.0 ; ; set to 100.0 s for initialization
   init    cstrbarsfixedtobodyrelative_init ;
   update  cstrbarsfixedtobodyrelative_update ;
@@ -852,9 +863,6 @@ begin hydro;
     gravity 9.81; m/s^2
     mwl 0.0;
     mudlevel 200.0;
-    wave_direction 0.0;
-;    [jonswap] water_kinematics_dll ./wkin_dll.dll ./htc_hydro/ireg_airy_jonswap_s[w_seed].inp;
-;    water_kinematics_dll ./wkin_dll.dll ./htc_hydro/ireg_airy_pm_s1106.inp;
   end water_properties;
   begin hydro_element;
     mbdy_name ifb;
@@ -925,7 +933,8 @@ end hydro;
 begin dll;
   begin type2_dll;   dtu basic controller
     name dtu_we_controller;
-    filename ./control/dtu_we_controller.dll;
+    filename ./control/dtu_we_controller.dll;   ; win32/win64
+;    filename ./control/dtu_we_controller.so;   ; linux
     dll_subroutine_init init_regulation_advanced;
     dll_subroutine_update update_regulation;
     arraysizes_init 100 1;
@@ -1076,7 +1085,8 @@ begin dll;
   end type2_dll;
   begin type2_dll;   generator servo
     name generator_servo;
-    filename ./control/generator_servo.dll;
+    filename ./control/generator_servo.dll;   ; win32/win64
+;    filename ./control/generator_servo.so;   ; linux
     dll_subroutine_init init_generator_servo;
     dll_subroutine_update update_generator_servo;
     arraysizes_init 100 1;
@@ -1102,7 +1112,8 @@ begin dll;
   end type2_dll;
   begin type2_dll;   mechanical brake
     name mech_brake;
-    filename ./control/mech_brake.dll;
+    filename ./control/mech_brake.dll;   ; win32/win64
+;    filename ./control/mech_brake.so;   ; linux
     dll_subroutine_init init_mech_brake;
     dll_subroutine_update update_mech_brake;
     arraysizes_init 100 1;
@@ -1124,7 +1135,8 @@ begin dll;
   end type2_dll;
   begin type2_dll;   pitch servo
     name servo_with_limits;
-    filename ./control/servo_with_limits.dll;
+    filename ./control/servo_with_limits.dll;   ; win32/win64
+;    filename ./control/servo_with_limits.so;   ; linux
     dll_subroutine_init init_servo_with_limits;
     dll_subroutine_update update_servo_with_limits;
     arraysizes_init 100 1;
@@ -1156,7 +1168,8 @@ begin dll;
   end type2_dll;
   begin type2_dll;   tower-blade-tip distance
     name towerclearance_mblade;
-    filename ./control/towerclearance_mblade.dll;
+    filename ./control/towerclearance_mblade.dll;   ; win32/win64
+;    filename ./control/towerclearance_mblade.so;   ; linux
     dll_subroutine_init initialize;
     dll_subroutine_update update;
     arraysizes_init 3 1;
@@ -1178,7 +1191,7 @@ end dll;
 ;
 begin output; 
   filename ./res/iea_22mw_rwt_floater_steps;
-  data_format hawc_binary;
+  data_format gtsdf;
   buffer 120000;
   time 0.0 1200.0;
   general time;

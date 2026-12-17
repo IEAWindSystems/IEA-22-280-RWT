@@ -452,10 +452,8 @@ end aero;
 [hydro]    mwl 0.0;
 [hydro]    mudlevel 34.0;
 [hydro]    wave_direction [wave_dir];
-[hydro]    [jonswap] water_kinematics_dll ./wkin_dll.dll ./htc_hydro/ireg_airy_jonswap_s[w_seed].inp;   ; win32/win64
-[hydro]    [pm] water_kinematics_dll ./wkin_dll.dll ./htc_hydro/ireg_airy_pm_s[w_seed].inp;   ; win32/win64
-[hydro];    [jonswap] water_kinematics_dll ./wkin_dll.so ./htc_hydro/ireg_airy_jonswap_s[w_seed].inp;   ; linux
-[hydro];    [pm] water_kinematics_dll ./wkin_dll.so ./htc_hydro/ireg_airy_pm_s[w_seed].inp;   ; linux
+[hydro]    [jonswap] water_kinematics_dll ./wkin_dll.dll ./htc_hydro/ireg_airy_jonswap_s[w_seed].inp;
+[hydro]    [pm] water_kinematics_dll ./wkin_dll.dll ./htc_hydro/ireg_airy_pm_s[w_seed].inp;
 [hydro]  end water_properties;
 [hydro]  begin hydro_element; 
 [hydro]    mbdy_name monopile;
@@ -469,8 +467,7 @@ end aero;
 begin dll;
   begin type2_dll;   dtu basic controller
     name dtu_we_controller;
-    filename ./control/dtu_we_controller.dll;   ; win32/win64
-;    filename ./control/dtu_we_controller.so;   ; linux
+    filename ./control/dtu_we_controller.dll;
     dll_subroutine_init init_regulation_advanced;
     dll_subroutine_update update_regulation;
     arraysizes_init 100 1;
@@ -597,8 +594,7 @@ begin dll;
   end type2_dll;
   begin type2_dll;   generator servo
     name generator_servo;
-    filename ./control/generator_servo.dll;   ; win32/win64
-;    filename ./control/generator_servo.so;   ; linux
+    filename ./control/generator_servo.dll;
     dll_subroutine_init init_generator_servo;
     dll_subroutine_update update_generator_servo;
     arraysizes_init 100 1;
@@ -624,8 +620,7 @@ begin dll;
   end type2_dll;
   begin type2_dll;   mechanical brake
     name mech_brake;
-    filename ./control/mech_brake.dll;   ; win32/win64
-;    filename ./control/mech_brake.so;   ; linux
+    filename ./control/mech_brake.dll;
     dll_subroutine_init init_mech_brake;
     dll_subroutine_update update_mech_brake;
     arraysizes_init 100 1;
@@ -647,8 +642,7 @@ begin dll;
   end type2_dll;
   begin type2_dll;   pitch servo
     name servo_with_limits;
-    filename ./control/servo_with_limits.dll;   ; win32/win64
-;    filename ./control/servo_with_limits.so;   ; linux
+    filename ./control/servo_with_limits.dll;
     dll_subroutine_init init_servo_with_limits;
     dll_subroutine_update update_servo_with_limits;
     arraysizes_init 100 1;
@@ -680,8 +674,7 @@ begin dll;
   end type2_dll;
   begin type2_dll;   tower-blade-tip distance
     name towerclearance_mblade;
-    filename ./control/towerclearance_mblade.dll;   ; win32/win64
-;    filename ./control/towerclearance_mblade.so;   ; linux
+    filename ./control/towerclearance_mblade.dll;
     dll_subroutine_init initialize;
     dll_subroutine_update update;
     arraysizes_init 3 1;

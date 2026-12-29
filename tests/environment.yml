@@ -18,8 +18,8 @@ dependencies:
   - mock
   - numexpr
   - numpy
-  - openfast==4.2.1
-  - openfast-io==4.2.1
+  - openfast>=5.0
+  - openfast-io>=5.0
   - openpyxl
   - pandas
   - paramiko

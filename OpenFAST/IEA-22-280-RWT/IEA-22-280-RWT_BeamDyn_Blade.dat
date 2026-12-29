@@ -2,11 +2,14 @@
 Generated with AeroElasticSE FAST driver
 ---------------------- BLADE PARAMETERS --------------------------------------
 30                     station_total - Number of blade input stations (-)
-1                      damp_type   - Damping type: 0: no damping; 1: damped
----------------------- DAMPING COEFFICIENT------------------------------------
+1                      damp_type   - Damping type (switch) {0: none, 1: stiffness-proportional, 2: modal}
+---------------------- STIFFNESS-PROPORTIONAL DAMPING [used only if damp_type=1] ---
     mu1         mu2         mu3         mu4         mu5         mu6    
     (-)         (-)         (-)         (-)         (-)         (-)    
  0.004048    0.003153    0.000140    0.003153    0.004048    0.000140  
+---------------------- MODAL DAMPING [used only if damp_type=2] ------------------
+1                      n_modes     - Number of modal damping coefficients (-)
+0.0                    zeta        - Damping coefficients for mode 1 through n_modes
 ---------------------- DISTRIBUTED PROPERTIES---------------------------------
  0.000000000000000e+00
  7.678774503590069e+09 -1.097758811715333e+02  0.000000000000000e+00  0.000000000000000e+00  0.000000000000000e+00 -1.536940325968801e+04

@@ -100,7 +100,6 @@ class InputReader_OpenFAST(object):
         f.readline()
         f.readline()
         self.fst_vt['ElastoDynBlade']['BlFract'] = [None] * self.fst_vt['ElastoDynBlade']['NBlInpSt']
-        self.fst_vt['ElastoDynBlade']['PitchAxis'] = [None] * self.fst_vt['ElastoDynBlade']['NBlInpSt']
         self.fst_vt['ElastoDynBlade']['StrcTwst'] = [None] * self.fst_vt['ElastoDynBlade']['NBlInpSt']
         self.fst_vt['ElastoDynBlade']['BMassDen'] = [None] * self.fst_vt['ElastoDynBlade']['NBlInpSt']
         self.fst_vt['ElastoDynBlade']['FlpStff'] = [None] * self.fst_vt['ElastoDynBlade']['NBlInpSt']
@@ -109,11 +108,10 @@ class InputReader_OpenFAST(object):
         for i in range(self.fst_vt['ElastoDynBlade']['NBlInpSt']):
             data = f.readline().split()          
             self.fst_vt['ElastoDynBlade']['BlFract'][i]  = float_read(data[0])
-            self.fst_vt['ElastoDynBlade']['PitchAxis'][i]  = float_read(data[1])
-            self.fst_vt['ElastoDynBlade']['StrcTwst'][i]  = float_read(data[2])
-            self.fst_vt['ElastoDynBlade']['BMassDen'][i]  = float_read(data[3])
-            self.fst_vt['ElastoDynBlade']['FlpStff'][i]  = float_read(data[4])
-            self.fst_vt['ElastoDynBlade']['EdgStff'][i]  = float_read(data[5])
+            self.fst_vt['ElastoDynBlade']['StrcTwst'][i]  = float_read(data[1])
+            self.fst_vt['ElastoDynBlade']['BMassDen'][i]  = float_read(data[2])
+            self.fst_vt['ElastoDynBlade']['FlpStff'][i]  = float_read(data[3])
+            self.fst_vt['ElastoDynBlade']['EdgStff'][i]  = float_read(data[4])
 
         f.readline()
         self.fst_vt['ElastoDynBlade']['BldFl1Sh'] = [None] * 5
@@ -179,12 +177,6 @@ class InputReader_OpenFAST(object):
         #---------------------- MATERIAL PARAMETER --------------------------------------
         f.readline()
         self.fst_vt['BeamDyn']['BldFile']     = f.readline().split()[0].replace('"','').replace("'",'')
-        #---------------------- PITCH ACTUATOR PARAMETERS -------------------------------
-        f.readline()
-        self.fst_vt['BeamDyn']['UsePitchAct'] = bool_read(f.readline().split()[0])
-        self.fst_vt['BeamDyn']['PitchJ']      = float_read(f.readline().split()[0])
-        self.fst_vt['BeamDyn']['PitchK']      = float_read(f.readline().split()[0])
-        self.fst_vt['BeamDyn']['PitchC']      = float_read(f.readline().split()[0])
         #---------------------- OUTPUTS -------------------------------------------------
         f.readline()
         self.fst_vt['BeamDyn']['SumPrint']    = bool_read(f.readline().split()[0])
@@ -219,7 +211,7 @@ class InputReader_OpenFAST(object):
         f.readline()
         f.readline()
         f.readline()
-        #---------------------- DAMPING COEFFICIENT------------------------------------
+        #---------------------- STIFFNESS-PROPORTIONAL DAMPING ------------------------
         ln = f.readline().split()
         self.fst_vt['BeamDynBlade']['mu1']           = float(ln[0])
         self.fst_vt['BeamDynBlade']['mu2']           = float(ln[1])
@@ -227,6 +219,11 @@ class InputReader_OpenFAST(object):
         self.fst_vt['BeamDynBlade']['mu4']           = float(ln[3])
         self.fst_vt['BeamDynBlade']['mu5']           = float(ln[4])
         self.fst_vt['BeamDynBlade']['mu6']           = float(ln[5])
+        #---------------------- MODAL DAMPING -----------------------------------------
+        f.readline()
+        self.fst_vt['BeamDynBlade']['n_modes']       = int_read(f.readline().split()[0])
+        ln = f.readline().replace(',', ' ').split()
+        self.fst_vt['BeamDynBlade']['zeta']          = [float(m) for m in ln[:self.fst_vt['BeamDynBlade']['n_modes']]]
         f.readline()
         #---------------------- DISTRIBUTED PROPERTIES---------------------------------
         
